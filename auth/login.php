@@ -61,6 +61,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             placeholder="Masukkan password">
           <button type="submit">Login</button>
         </form>
+        <div class="login-register">
+          Belum punya akun?
+          <a href="<?= BASE ?>/auth/register.php">Buat akun</a>
+        </div>
         <div class="login-demo">
           <strong>Akun Demo:</strong><br>
           admin / password · petugas / password · peminjam / password

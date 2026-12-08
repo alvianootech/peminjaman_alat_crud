@@ -42,7 +42,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
             <option value="">Pilih kategori</option><?php foreach ($cats as $c): ?><option value="<?= $c['id'] ?>" <?= $data['id_kategori'] == $c['id'] ? 'selected' : '' ?>><?= e($c['nama_kategori']) ?></option><?php endforeach; ?>
         </select>
         <label>Merk</label><input name="merk" value="<?= e($data['merk']) ?>">
-        <label>Kondisi</label><select name="kondisi"><?php foreach (['baik', 'rusak ringan', 'rusak berat'] as $v): ?><option <?= $data['kondisi'] === $v ? 'selected' : '' ?>><?= $v ?></option><?php endforeach; ?></select>
+        <label>Kondisi</label><select name="kondisi"><?php foreach (['baik', 'rusak'] as $v): ?><option <?= $data['kondisi'] === $v ? 'selected' : '' ?>><?= $v ?></option><?php endforeach; ?></select>
         <label>Jumlah Total</label><input type="number" min="0" name="jumlah_total" required value="<?= e($data['jumlah_total']) ?>">
         <label>Jumlah Tersedia</label><input type="number" min="0" name="jumlah_tersedia" required value="<?= e($data['jumlah_tersedia']) ?>">
         <label>Lokasi</label><input name="lokasi" value="<?= e($data['lokasi']) ?>">

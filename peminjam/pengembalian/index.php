@@ -1,7 +1,9 @@
 <?php
 require_once __DIR__ . '/../../config/database.php';
 require_role(['peminjam']);
-$error = '';
+$error = $_SESSION['flash_error'] ?? '';
+unset($_SESSION['flash_error']);
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     $pid = (int)$_POST['id_peminjaman'];
@@ -24,17 +26,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $pdo->commit();
         log_activity($pdo, 'Mengajukan pengembalian ' . $code);
+        $_SESSION['flash_success'] = 'Pengajuan pengembalian berhasil dikirim.';
+        go('index.php');
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) $pdo->rollBack();
-        $error = 'Tidak dapat mengajukan pengembalian. Pastikan pinjaman sedang dipinjam dan belum ada pengajuan menunggu.';
+        $_SESSION['flash_error'] = 'Tidak dapat mengajukan pengembalian. Pastikan pinjaman sedang dipinjam dan belum ada pengajuan menunggu.';
+        go('index.php');
     }
 }
 $q = $pdo->prepare("SELECT p.*,a.nama_alat FROM peminjaman p JOIN detail_peminjaman d ON d.id_peminjaman=p.id JOIN alat a ON a.id=d.id_alat WHERE p.id_peminjam=? ORDER BY p.id DESC");
 $q->execute([$_SESSION['user']['id']]);
 $rows = $q->fetchAll();
+$success = $_SESSION['flash_success'] ?? '';
+unset($_SESSION['flash_success']);
 $pageTitle = 'Pengembalian';
 require __DIR__ . '/../../includes/header.php'; ?>
-<h1>Pengembalian Alat</h1><?php if ($error): ?><div class="alert"><?= e($error) ?></div><?php endif; ?>
+<h1>Pengembalian Alat</h1>
+<?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
+<?php if ($success): ?><div class="alert alert-success" style="background: #d4edda; color: #155724; padding: 10px; margin-bottom: 15px; border-radius: 4px;"><?= e($success) ?></div><?php endif; ?>
 <div class="card">
     <table>
         <tr>

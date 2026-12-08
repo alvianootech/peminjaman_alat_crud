@@ -290,6 +290,54 @@ input::placeholder {
   color: var(--text-muted);
 }
 
+/* Password field with toggle */
+.password-field {
+  position: relative;
+  margin-bottom: var(--space-md);
+}
+
+.password-field input {
+  margin-bottom: 0;
+  padding-right: 44px;
+}
+
+.password-field .password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.password-field .password-toggle:hover {
+  color: var(--text);
+  background: transparent;
+  transform: translateY(-50%);
+  box-shadow: none;
+}
+
+.password-field .password-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.password-field .password-toggle svg {
+  pointer-events: none;
+}
+
 /* ==================== Buttons ==================== */
 button, .btn {
   display: inline-block;
@@ -490,6 +538,51 @@ button:focus-visible, .btn:focus-visible {
 
 .login-register a {
   font-weight: 600;
+}
+
+.btn-whatsapp {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #25D366;
+  border-color: #25D366;
+  color: white;
+  margin-bottom: var(--space-md);
+}
+
+.btn-whatsapp:hover {
+  background: #22C55E;
+  border-color: #22C55E;
+  color: white;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+}
+
+.forgot-password-info {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.forgot-password-info p {
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.forgot-password-info p:last-child {
+  margin-bottom: 0;
+}
+
+.forgot-password-info ul {
+  margin: var(--space-sm) 0 0 var(--space-md);
+  padding-left: var(--space-md);
+}
+
+.forgot-password-info li {
+  margin-bottom: var(--space-xs);
 }
 
 .register-wrap {

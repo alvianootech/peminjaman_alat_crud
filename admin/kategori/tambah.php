@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $pdo->prepare("INSERT INTO kategori(nama_kategori,deskripsi) VALUES(?,?)")->execute([trim($_POST['nama_kategori']), $_POST['deskripsi']]);
         }
-        log_activity($pdo, ($edit ? 'Mengubah' : 'Menambah') . ' kategori');
+        log_activity($pdo, ($edit ? 'Mengubah kategori: ' . $_POST['nama_kategori'] : 'Menambah kategori: ' . $_POST['nama_kategori']));
         go('index.php');
     } catch (Throwable $e) {
         $error = 'Gagal menyimpan kategori.';

@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $pdo->prepare("INSERT INTO alat(kode_alat,nama_alat,id_kategori,merk,kondisi,jumlah_total,jumlah_tersedia,lokasi,deskripsi) VALUES(?,?,?,?,?,?,?,?,?)")->execute($vals);
         }
-        log_activity($pdo, ($edit ? 'Mengubah' : 'Menambah') . ' data alat');
+        log_activity($pdo, ($edit ? 'Mengubah' : 'Menambah') . ' data alat: ' . $_POST['nama_alat'] . ' (' . $_POST['kode_alat'] . ')');
         go('index.php');
     } catch (Throwable $e) {
         $error = 'Gagal menyimpan. Periksa kode alat, kategori, dan jumlah stok.';

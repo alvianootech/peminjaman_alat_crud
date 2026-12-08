@@ -481,6 +481,33 @@ button:focus-visible, .btn:focus-visible {
   border: 1px solid var(--line);
 }
 
+.login-register {
+  margin-top: var(--space-md);
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.login-register a {
+  font-weight: 600;
+}
+
+.register-wrap {
+  max-width: 520px;
+  margin: var(--space-lg) auto;
+}
+
+.login-form textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+.alert-success {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #166534;
+}
+
 /* ==================== Animations ==================== */
 @keyframes fadeInUp {
   from {

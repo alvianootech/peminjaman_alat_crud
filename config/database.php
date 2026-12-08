@@ -29,6 +29,10 @@ function e($value): string
 
 function go(string $path): never
 {
+    if ($path !== '' && $path[0] !== '/') {
+        header('Location: ' . $path);
+        exit;
+    }
     header('Location: ' . BASE . $path);
     exit;
 }

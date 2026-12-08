@@ -28,7 +28,7 @@ CREATE TABLE alat (
   nama_alat VARCHAR(100) NOT NULL,
   id_kategori INT NOT NULL,
   merk VARCHAR(100) NULL,
-  kondisi ENUM('baik','rusak ringan','rusak berat') NOT NULL DEFAULT 'baik',
+  kondisi ENUM('baik','rusak') NOT NULL DEFAULT 'baik',
   jumlah_total INT NOT NULL DEFAULT 0,
   jumlah_tersedia INT NOT NULL DEFAULT 0,
   lokasi VARCHAR(100) NULL,
@@ -88,7 +88,7 @@ CREATE TABLE detail_pengembalian (
   id_pengembalian INT NOT NULL,
   id_detail_peminjaman INT NOT NULL,
   jumlah_kembali INT NOT NULL,
-  kondisi_alat ENUM('baik','rusak ringan','rusak berat') NOT NULL DEFAULT 'baik',
+  kondisi_alat ENUM('baik','rusak') NOT NULL DEFAULT 'baik',
   keterangan TEXT NULL,
   CONSTRAINT fk_detail_kembali FOREIGN KEY (id_pengembalian)
     REFERENCES pengembalian(id) ON UPDATE CASCADE ON DELETE RESTRICT,

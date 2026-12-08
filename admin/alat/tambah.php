@@ -24,5 +24,5 @@ $pageTitle=$edit?'Edit Alat':'Tambah Alat';require __DIR__.'/../../includes/head
 <label>Jumlah Tersedia</label><input type="number" min="0" name="jumlah_tersedia" required value="<?=e($data['jumlah_tersedia'])?>">
 <label>Lokasi</label><input name="lokasi" value="<?=e($data['lokasi'])?>">
 <label>Deskripsi</label><textarea name="deskripsi"><?=e($data['deskripsi'])?></textarea>
-<button>Simpan</button> <a class="btn btn-muted" href="index.php">Kembali</a></form></div>
+<div class="form-actions"><button>Simpan</button> <a class="btn btn-muted" href="index.php">Kembali</a></div></form></div>
 <?php require __DIR__.'/../../includes/footer.php';?>

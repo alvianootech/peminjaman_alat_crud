@@ -1,12 +1,547 @@
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#202938}
-a{color:#2457c5;text-decoration:none}.topbar{height:62px;background:#172b4d;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
-.topbar a{color:white}.brand{font-weight:bold;font-size:20px}.layout{display:flex;min-height:calc(100vh - 62px)}
-.sidebar{width:220px;background:white;padding:20px;box-shadow:1px 0 5px #ddd}.sidebar a{display:block;padding:11px 8px;border-radius:6px;color:#26364d}
-.sidebar a:hover{background:#edf2ff}.content{padding:28px;flex:1;min-width:0}.card{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px #0000000c;margin-bottom:18px}
-h1{margin-top:0;font-size:25px}table{width:100%;border-collapse:collapse;background:white}th,td{padding:11px;border:1px solid #e1e5ec;text-align:left}th{background:#eaf0fb}
-input,select,textarea{width:100%;padding:10px;border:1px solid #cbd2dc;border-radius:6px;margin:6px 0 14px}
-button,.btn{display:inline-block;border:0;border-radius:6px;padding:10px 14px;background:#2457c5;color:white;cursor:pointer}
-.btn-danger{background:#c0392b}.btn-muted{background:#596579}.actions{display:flex;gap:7px;align-items:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}.stat{font-size:27px;font-weight:bold}
-.alert{padding:12px;background:#fff3cd;border-radius:6px;margin-bottom:14px}.muted{color:#657187}
-@media(max-width:700px){.layout{display:block}.sidebar{width:100%}.content{padding:15px}.topbar{padding:0 12px}}
+/* ==================== CSS Variables ==================== */
+:root {
+  /* Colors */
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --text-muted: #64748b;
+  --line: #d7deea;
+  
+  /* Brand */
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-border: #1d4ed8;
+  --primary-light: #eff6ff;
+  
+  /* Danger */
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-border: #b91c1c;
+  
+  /* Muted Button */
+  --btn-muted-bg: #f8fafc;
+  --btn-muted-border: #94a3b8;
+  --btn-muted-text: #334155;
+  --btn-muted-hover: #f1f5f9;
+  
+  /* Topbar */
+  --topbar-bg: #0f172a;
+  --topbar-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  
+  /* Layout */
+  --radius: 8px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.06);
+  
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  
+  /* Animation */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==================== Base ==================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+/* ==================== Topbar ==================== */
+.topbar {
+  height: 64px;
+  background: var(--topbar-bg);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-lg);
+  box-shadow: var(--topbar-shadow);
+  position: relative;
+  z-index: 100;
+  transition: box-shadow var(--transition-base);
+}
+
+.topbar.scrolled {
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+}
+
+.topbar a {
+  color: white;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: 14px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.user-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.logout-btn {
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+  transition: all var(--transition-fast);
+}
+
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ==================== Layout ==================== */
+.layout {
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+
+/* ==================== Sidebar ==================== */
+.sidebar {
+  width: 240px;
+  background: var(--surface);
+  padding: var(--space-lg);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.sidebar a:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.sidebar a.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.sidebar a.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: var(--primary);
+  border-radius: 0 2px 2px 0;
+}
+
+/* ==================== Content ==================== */
+.content {
+  padding: var(--space-xl);
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==================== Card ==================== */
+.card {
+  background: var(--surface);
+  padding: var(--space-lg);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  margin-bottom: var(--space-lg);
+  transition: box-shadow var(--transition-base);
+}
+
+.card.animate-in {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* ==================== Typography ==================== */
+h1 {
+  margin-top: 0;
+  margin-bottom: var(--space-lg);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* ==================== Table ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+th, td {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: var(--text);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+tr {
+  transition: background-color var(--transition-fast);
+}
+
+tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+tbody tr.animate-in {
+  animation: fadeInUp 0.3s ease-out forwards;
+}
+
+tbody tr:hover {
+  background: #fafbfc;
+}
+
+/* ==================== Form Elements ==================== */
+label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: var(--space-xs);
+  color: var(--text);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: 0 0 var(--space-md);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--surface);
+  transition: all var(--transition-fast);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ==================== Buttons ==================== */
+button, .btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover, .btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+button:active, .btn:active {
+  transform: translateY(0);
+}
+
+button:focus-visible, .btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn-danger {
+  background: var(--danger);
+  border-color: var(--danger-border);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: var(--danger-hover);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.btn-muted {
+  background: var(--btn-muted-bg);
+  border-color: var(--btn-muted-border);
+  color: var(--btn-muted-text);
+}
+
+.btn-muted:hover {
+  background: var(--btn-muted-hover);
+  border-color: var(--btn-muted-text);
+  box-shadow: 0 2px 8px rgba(51, 65, 85, 0.15);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-top: var(--space-md);
+}
+
+/* Button ripple effect */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: ripple-animation 0.6s ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ==================== Grid & Stats ==================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.stat {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: var(--space-sm);
+}
+
+/* ==================== Alert ==================== */
+.alert {
+  padding: 14px 16px;
+  background: #fef3c7;
+  border: 1px solid #fbbf24;
+  border-radius: var(--radius);
+  margin-bottom: var(--space-md);
+  color: #92400e;
+  font-weight: 500;
+}
+
+.alert-error {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+/* ==================== Login Page ==================== */
+.login-page {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+
+.login-wrap {
+  width: 100%;
+  max-width: 440px;
+}
+
+.login-card {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.3);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  animation: loginEntrance 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes loginEntrance {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-brand {
+  background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  color: white;
+}
+
+.login-brand h1 {
+  margin: 0 0 var(--space-sm) 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+}
+
+.login-brand p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 14px;
+}
+
+.login-form {
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.login-form button {
+  width: 100%;
+  padding: 13px;
+  margin-top: var(--space-sm);
+}
+
+.login-demo {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  background: #f8fafc;
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  border: 1px solid var(--line);
+}
+
+/* ==================== Animations ==================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 700px) {
+  .layout {
+    display: block;
+  }
+  
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  
+  .content {
+    padding: var(--space-md);
+  }
+  
+  .topbar {
+    padding: 0 var(--space-md);
+  }
+  
+  .user-area {
+    font-size: 13px;
+    gap: var(--space-sm);
+  }
+  
+  .user-badge {
+    display: none;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  h1 {
+    font-size: 22px;
+  }
+  
+  .card {
+    overflow-x: auto;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

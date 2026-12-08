@@ -108,18 +108,6 @@ CREATE TABLE log_aktivitas (
 -- Akun demo: password awal semuanya "password".
 -- Sebaiknya segera ubah password setelah login.
 INSERT INTO users (nama, username, password, email, role) VALUES
-('Administrator', 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2ou5Y5fW5zW', 'admin@example.com', 'admin'),
-('Petugas Demo', 'petugas', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2ou5Y5fW5zW', 'petugas@example.com', 'petugas'),
-('Peminjam Demo', 'peminjam', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2ou5Y5fW5zW', 'peminjam@example.com', 'peminjam');
-
-INSERT INTO kategori (nama_kategori, deskripsi) VALUES
-('Elektronik', 'Peralatan elektronik'),
-('Perkakas', 'Peralatan kerja dan perkakas'),
-('Olahraga', 'Peralatan olahraga');
-
-INSERT INTO alat
-(kode_alat, nama_alat, id_kategori, merk, kondisi, jumlah_total, jumlah_tersedia, lokasi, deskripsi)
-VALUES
-('ALT-001', 'Proyektor', 1, 'Epson', 'baik', 3, 3, 'Gudang A', 'Proyektor untuk presentasi'),
-('ALT-002', 'Bor Listrik', 2, 'Bosch', 'baik', 2, 2, 'Gudang B', 'Bor listrik untuk praktik'),
-('ALT-003', 'Bola Basket', 3, 'Molten', 'baik', 5, 5, 'Gudang C', 'Bola basket sekolah');
+('Administrator', 'admin', '$2y$10$2KSo3n/oW1ZkXQcr1UWq8Oa00ped3yxiPn45lnpKsg3K4BsHeJkwG', 'admin@example.com', 'admin'),
+('Petugas Demo', 'petugas', '$2y$10$2KSo3n/oW1ZkXQcr1UWq8Oa00ped3yxiPn45lnpKsg3K4BsHeJkwG', 'petugas@example.com', 'petugas'),
+('Peminjam Demo', 'peminjam', '$2y$10$2KSo3n/oW1ZkXQcr1UWq8Oa00ped3yxiPn45lnpKsg3K4BsHeJkwG', 'peminjam@example.com', 'peminjam');

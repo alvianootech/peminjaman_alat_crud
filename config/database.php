@@ -18,6 +18,15 @@ try {
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false,
     ]);
+    // Auto check and add status column safely for peminjaman & pengembalian
+    $chk = $pdo->query("SHOW COLUMNS FROM peminjaman LIKE 'status'")->fetch();
+    if (!$chk) {
+        $pdo->exec("ALTER TABLE peminjaman ADD COLUMN status ENUM('menunggu','disetujui','ditolak','dipinjam','selesai') NOT NULL DEFAULT 'menunggu'");
+    }
+    $chk2 = $pdo->query("SHOW COLUMNS FROM pengembalian LIKE 'status'")->fetch();
+    if (!$chk2) {
+        $pdo->exec("ALTER TABLE pengembalian ADD COLUMN status ENUM('menunggu','diterima') NOT NULL DEFAULT 'menunggu'");
+    }
 } catch (PDOException $e) {
     exit('Koneksi database gagal. Periksa config/database.php dan pastikan MySQL aktif.');
 }
@@ -51,11 +60,12 @@ function require_role(array $roles): void
     }
 }
 
-function log_activity(PDO $pdo, string $activity): void
+function log_activity(PDO $pdo, string $activity, int $user_id = 0): void
 {
-    if (!empty($_SESSION['user']['id'])) {
+    $id = $user_id ?: ($_SESSION['user']['id'] ?? 0);
+    if ($id > 0) {
         $q = $pdo->prepare("INSERT INTO log_aktivitas (id_user, aktivitas) VALUES (?, ?)");
-        $q->execute([$_SESSION['user']['id'], $activity]);
+        $q->execute([$id, $activity]);
     }
 }
 

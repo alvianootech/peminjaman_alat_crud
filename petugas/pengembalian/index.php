@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->prepare("UPDATE pengembalian SET status='diterima',id_petugas=? WHERE id=?")->execute([$_SESSION['user']['id'], $rid]);
         $pdo->prepare("UPDATE peminjaman SET status='selesai' WHERE id=?")->execute([$ret['id_peminjaman']]);
         $pdo->commit();
-        log_activity($pdo, 'Menerima pengembalian ID ' . $rid);
+        log_activity($pdo, 'Menerima pengembalian dengan kode ' . $ret['kode_pengembalian']);
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) $pdo->rollBack();
     }

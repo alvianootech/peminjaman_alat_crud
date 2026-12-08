@@ -32,5 +32,5 @@ $pageTitle=$edit?'Edit User':'Tambah User'; require __DIR__.'/../../includes/hea
 <label>Alamat</label><textarea name="alamat"><?= e($data['alamat']) ?></textarea>
 <label>Role</label><select name="role"><?php foreach(['admin','petugas','peminjam'] as $v): ?><option value="<?= $v ?>" <?= $data['role']===$v?'selected':'' ?>><?= ucfirst($v) ?></option><?php endforeach; ?></select>
 <label>Status</label><select name="status"><option value="aktif" <?= $data['status']==='aktif'?'selected':'' ?>>Aktif</option><option value="nonaktif" <?= $data['status']==='nonaktif'?'selected':'' ?>>Nonaktif</option></select>
-<button>Simpan</button> <a class="btn btn-muted" href="index.php">Kembali</a></form></div>
+<div class="form-actions"><button>Simpan</button> <a class="btn btn-muted" href="index.php">Kembali</a></div></form></div>
 <?php require __DIR__.'/../../includes/footer.php'; ?>

@@ -12,5 +12,5 @@ $pageTitle=$edit?'Edit Kategori':'Tambah Kategori';require __DIR__.'/../../inclu
 <form method="post"><input type="hidden" name="csrf" value="<?=e(csrf_token())?>">
 <label>Nama Kategori</label><input name="nama_kategori" required value="<?=e($data['nama_kategori'])?>">
 <label>Deskripsi</label><textarea name="deskripsi"><?=e($data['deskripsi'])?></textarea>
-<button>Simpan</button> <a class="btn btn-muted" href="index.php">Kembali</a></form></div>
+<div class="form-actions"><button>Simpan</button> <a class="btn btn-muted" href="index.php">Kembali</a></div></form></div>
 <?php require __DIR__.'/../../includes/footer.php';?>

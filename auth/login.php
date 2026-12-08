@@ -26,27 +26,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login</title>
+  <title>Login - Peminjaman Alat</title>
   <link rel="stylesheet" href="<?= BASE ?>/assets/css/style.css">
 </head>
-<body>
-  <main class="content" style="max-width: 430px; margin: 7vh auto">
-    <div class="card">
-      <h1>Login Aplikasi</h1>
-      <p class="muted">Masuk sesuai akun dan hak akses kamu.</p>
-      <?php if ($error): ?>
-        <div class="alert"><?= e($error) ?></div>
-      <?php endif; ?>
-      <form method="post">
-        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-        <label>Username</label>
-        <input name="username" required autofocus>
-        <label>Password</label>
-        <input type="password" name="password" required>
-        <button type="submit">Login</button>
-      </form>
-      <p class="muted">Akun demo: admin / password, petugas / password, peminjam / password.</p>
+<body class="login-page">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <h1>Peminjaman Alat</h1>
+        <p>Sistem Manajemen Peminjaman Alat Terpadu</p>
+      </div>
+      <div class="login-form">
+        <?php if ($error): ?>
+          <div class="alert alert-error"><?= e($error) ?></div>
+        <?php endif; ?>
+        <form method="post" autocomplete="on">
+          <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+          <label for="username">Username</label>
+          <input 
+            type="text" 
+            id="username" 
+            name="username" 
+            autocomplete="username"
+            required 
+            autofocus
+            placeholder="Masukkan username">
+          <label for="password">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            autocomplete="current-password"
+            required
+            placeholder="Masukkan password">
+          <button type="submit">Login</button>
+        </form>
+        <div class="login-demo">
+          <strong>Akun Demo:</strong><br>
+          admin / password · petugas / password · peminjam / password
+        </div>
+      </div>
     </div>
-  </main>
+  </div>
+  <script defer src="<?= BASE ?>/assets/js/app.js"></script>
 </body>
 </html>

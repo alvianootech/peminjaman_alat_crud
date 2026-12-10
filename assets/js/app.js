@@ -99,54 +99,6 @@
     });
   }
 
-  // ==================== Stat Count-Up Animation ====================
-  function initStatCountUp() {
-    const stats = document.querySelectorAll(".stat");
-    if (stats.length === 0 || prefersReducedMotion) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const target = entry.target;
-            const finalValue = parseInt(target.textContent) || 0;
-
-            if (finalValue === 0) return;
-
-            let currentValue = 0;
-            const duration = 800;
-            const startTime = performance.now();
-
-            function animate(currentTime) {
-              const elapsed = currentTime - startTime;
-              const progress = Math.min(elapsed / duration, 1);
-
-              // Easing function (easeOutCubic)
-              const easeProgress = 1 - Math.pow(1 - progress, 3);
-
-              currentValue = Math.floor(finalValue * easeProgress);
-              target.textContent = currentValue;
-
-              if (progress < 1) {
-                requestAnimationFrame(animate);
-              } else {
-                target.textContent = finalValue; // Ensure final value
-              }
-            }
-
-            requestAnimationFrame(animate);
-            observer.unobserve(target);
-          }
-        });
-      },
-      {
-        threshold: 0.5,
-      },
-    );
-
-    stats.forEach((stat) => observer.observe(stat));
-  }
-
   // ==================== Button Ripple Effect ====================
   function initButtonRipple() {
     if (prefersReducedMotion) return;
@@ -225,17 +177,45 @@
     });
   }
 
+  // ==================== Mobile Sidebar ====================
+  function initMobileSidebar() {
+    const hamburger = document.getElementById('hamburger');
+    if (!hamburger) return;
+
+    hamburger.addEventListener('click', () => {
+      document.body.classList.toggle('sidebar-open');
+    });
+
+    // Close on overlay click
+    document.body.addEventListener('click', (e) => {
+      if (document.body.classList.contains('sidebar-open') && 
+          !e.target.closest('.sidebar') && 
+          !e.target.closest('.hamburger')) {
+        document.body.classList.remove('sidebar-open');
+      }
+    });
+
+    // Close on sidebar link click (mobile navigation)
+    document.querySelectorAll('.sidebar a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 700) {
+          document.body.classList.remove('sidebar-open');
+        }
+      });
+    });
+  }
+
   // ==================== Initialize All ====================
   function init() {
     // Always run
     initTopbarScroll();
     initInputFocus();
     initPasswordToggle();
+    initMobileSidebar();
 
     // Animation-dependent
     initCardAnimation();
     initTableRowAnimation();
-    initStatCountUp();
     initButtonRipple();
   }
 

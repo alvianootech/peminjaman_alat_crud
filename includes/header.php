@@ -17,6 +17,11 @@ $currentPath = $_SERVER['REQUEST_URI'];
 
 <body>
   <header class="topbar">
+    <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
     <a class="brand" href="<?= BASE ?>/">Peminjaman Alat</a>
     <div class="user-area">
       <div class="user-info">

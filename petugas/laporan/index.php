@@ -5,7 +5,6 @@ $rows = $pdo->query("SELECT p.kode_peminjaman,u.nama,a.nama_alat,d.jumlah,p.tang
 $pageTitle = 'Laporan Peminjaman';
 require __DIR__ . '/../../includes/header.php'; ?>
 <h1>Laporan Peminjaman</h1>
-<p><button onclick="window.print()">Cetak Laporan</button></p>
 <div class="card">
     <table>
         <tr>

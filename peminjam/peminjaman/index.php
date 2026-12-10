@@ -16,6 +16,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
             <th>Jumlah</th>
             <th>Tanggal Pinjam</th>
             <th>Rencana Kembali</th>
+            <th>Keperluan</th>
             <th>Status</th>
         </tr><?php foreach ($rows as $r): ?><tr>
                 <td><?= e($r['kode_peminjaman']) ?></td>
@@ -23,6 +24,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
                 <td><?= $r['jumlah'] ?></td>
                 <td><?= e($r['tanggal_pinjam']) ?></td>
                 <td><?= e($r['tanggal_rencana_kembali']) ?></td>
+                <td><?= e($r['keperluan'] ?: '-') ?></td>
                 <td><?= e($r['status']) ?></td>
             </tr><?php endforeach; ?>
     </table>

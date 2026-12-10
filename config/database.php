@@ -27,8 +27,104 @@ try {
     if (!$chk2) {
         $pdo->exec("ALTER TABLE pengembalian ADD COLUMN status ENUM('menunggu','diterima') NOT NULL DEFAULT 'menunggu'");
     }
+    $chk3 = $pdo->query("SHOW COLUMNS FROM alat LIKE 'gambar'")->fetch();
+    if (!$chk3) {
+        $pdo->exec("ALTER TABLE alat ADD COLUMN gambar VARCHAR(255) NULL AFTER deskripsi");
+    }
+    $chk4 = $pdo->query("SHOW COLUMNS FROM kategori LIKE 'gambar'")->fetch();
+    if (!$chk4) {
+        $pdo->exec("ALTER TABLE kategori ADD COLUMN gambar VARCHAR(255) NULL AFTER deskripsi");
+    }
 } catch (PDOException $e) {
     exit('Koneksi database gagal. Periksa config/database.php dan pastikan MySQL aktif.');
+}
+
+function upload_alat_image(array $file): string
+{
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+        return '';
+    }
+    if (($file['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('Gambar gagal diunggah.');
+    }
+    if (($file['size'] ?? 0) > 2 * 1024 * 1024) {
+        throw new RuntimeException('Ukuran gambar maksimal 2 MB.');
+    }
+
+    $imageInfo = @getimagesize($file['tmp_name'] ?? '');
+    $allowed = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/webp' => 'webp',
+    ];
+    $mime = $imageInfo['mime'] ?? '';
+    if (!isset($allowed[$mime])) {
+        throw new RuntimeException('Format gambar harus JPG, PNG, atau WEBP.');
+    }
+
+    $directory = __DIR__ . '/../assets/uploads/alat';
+    if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
+        throw new RuntimeException('Folder upload tidak dapat dibuat.');
+    }
+    $filename = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
+    if (!move_uploaded_file($file['tmp_name'], $directory . '/' . $filename)) {
+        throw new RuntimeException('Gambar gagal disimpan.');
+    }
+    return 'assets/uploads/alat/' . $filename;
+}
+
+function delete_alat_image(?string $image): void
+{
+    if (!$image) return;
+    $basename = basename(str_replace('\\', '/', $image));
+    $path = __DIR__ . '/../assets/uploads/alat/' . $basename;
+    if (is_file($path)) {
+        unlink($path);
+    }
+}
+
+function upload_kategori_image(array $file): string
+{
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+        return '';
+    }
+    if (($file['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('Gambar kategori gagal diunggah.');
+    }
+    if (($file['size'] ?? 0) > 2 * 1024 * 1024) {
+        throw new RuntimeException('Ukuran gambar kategori maksimal 2 MB.');
+    }
+
+    $imageInfo = @getimagesize($file['tmp_name'] ?? '');
+    $allowed = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/webp' => 'webp',
+    ];
+    $mime = $imageInfo['mime'] ?? '';
+    if (!isset($allowed[$mime])) {
+        throw new RuntimeException('Format gambar kategori harus JPG, PNG, atau WEBP.');
+    }
+
+    $directory = __DIR__ . '/../assets/uploads/kategori';
+    if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
+        throw new RuntimeException('Folder upload kategori tidak dapat dibuat.');
+    }
+    $filename = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
+    if (!move_uploaded_file($file['tmp_name'], $directory . '/' . $filename)) {
+        throw new RuntimeException('Gambar kategori gagal disimpan.');
+    }
+    return 'assets/uploads/kategori/' . $filename;
+}
+
+function delete_kategori_image(?string $image): void
+{
+    if (!$image) return;
+    $basename = basename(str_replace('\\', '/', $image));
+    $path = __DIR__ . '/../assets/uploads/kategori/' . $basename;
+    if (is_file($path)) {
+        unlink($path);
+    }
 }
 
 function e($value): string

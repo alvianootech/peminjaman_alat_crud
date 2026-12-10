@@ -5,6 +5,7 @@ $id = 0;
 $edit = false;
 $error = '';
 $data = ['kode_alat' => '', 'nama_alat' => '', 'id_kategori' => '', 'merk' => '', 'kondisi' => 'baik', 'jumlah_total' => 0, 'jumlah_tersedia' => 0, 'lokasi' => '', 'deskripsi' => ''];
+$gambarBaru = '';
 if ($edit) {
     $q = $pdo->prepare("SELECT * FROM alat WHERE id=?");
     $q->execute([$id]);
@@ -18,24 +19,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $total = max(0, (int)$_POST['jumlah_total']);
         $available = max(0, (int)$_POST['jumlah_tersedia']);
         if ($available > $total) throw new Exception();
-        $vals = [trim($_POST['kode_alat']), trim($_POST['nama_alat']), (int)$_POST['id_kategori'], $_POST['merk'], $_POST['kondisi'], $total, $available, $_POST['lokasi'], $_POST['deskripsi']];
+        $gambarBaru = upload_alat_image($_FILES['gambar'] ?? []);
+        $vals = [trim($_POST['kode_alat']), trim($_POST['nama_alat']), (int)$_POST['id_kategori'], $_POST['merk'], $_POST['kondisi'], $total, $available, $_POST['lokasi'], $_POST['deskripsi'], $gambarBaru];
         if ($edit) {
             $vals[] = $id;
-            $pdo->prepare("UPDATE alat SET kode_alat=?,nama_alat=?,id_kategori=?,merk=?,kondisi=?,jumlah_total=?,jumlah_tersedia=?,lokasi=?,deskripsi=? WHERE id=?")->execute($vals);
+            $pdo->prepare("UPDATE alat SET kode_alat=?,nama_alat=?,id_kategori=?,merk=?,kondisi=?,jumlah_total=?,jumlah_tersedia=?,lokasi=?,deskripsi=?,gambar=? WHERE id=?")->execute($vals);
         } else {
-            $pdo->prepare("INSERT INTO alat(kode_alat,nama_alat,id_kategori,merk,kondisi,jumlah_total,jumlah_tersedia,lokasi,deskripsi) VALUES(?,?,?,?,?,?,?,?,?)")->execute($vals);
+            $pdo->prepare("INSERT INTO alat(kode_alat,nama_alat,id_kategori,merk,kondisi,jumlah_total,jumlah_tersedia,lokasi,deskripsi,gambar) VALUES(?,?,?,?,?,?,?,?,?,?)")->execute($vals);
         }
         log_activity($pdo, ($edit ? 'Mengubah' : 'Menambah') . ' data alat: ' . $_POST['nama_alat'] . ' (' . $_POST['kode_alat'] . ')');
         go('index.php');
     } catch (Throwable $e) {
-        $error = 'Gagal menyimpan. Periksa kode alat, kategori, dan jumlah stok.';
+        if ($gambarBaru) delete_alat_image($gambarBaru);
+        $error = ($e instanceof RuntimeException && !($e instanceof PDOException)) ? $e->getMessage() : 'Gagal menyimpan. Periksa kode alat, kategori, dan jumlah stok.';
     }
 }
 $pageTitle = $edit ? 'Edit Alat' : 'Tambah Alat';
 require __DIR__ . '/../../includes/header.php'; ?>
 <h1><?= e($pageTitle) ?></h1>
 <div class="card"><?php if ($error): ?><div class="alert"><?= e($error) ?></div><?php endif; ?>
-    <form method="post"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+    <form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+        <label>Gambar Alat</label><input type="file" name="gambar" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
         <label>Kode Alat</label><input name="kode_alat" required value="<?= e($data['kode_alat']) ?>">
         <label>Nama Alat</label><input name="nama_alat" required value="<?= e($data['nama_alat']) ?>">
         <label>Kategori</label><select name="id_kategori" required>

@@ -19,6 +19,7 @@ CREATE TABLE kategori (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nama_kategori VARCHAR(100) NOT NULL,
   deskripsi TEXT NULL,
+  gambar VARCHAR(255) NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -33,6 +34,7 @@ CREATE TABLE alat (
   jumlah_tersedia INT NOT NULL DEFAULT 0,
   lokasi VARCHAR(100) NULL,
   deskripsi TEXT NULL,
+  gambar VARCHAR(255) NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_alat_kategori FOREIGN KEY (id_kategori)
     REFERENCES kategori(id) ON UPDATE CASCADE ON DELETE RESTRICT

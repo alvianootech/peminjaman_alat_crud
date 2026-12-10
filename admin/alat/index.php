@@ -9,6 +9,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
 <div class="card">
     <table>
         <tr>
+            <th>Gambar</th>
             <th>Kode</th>
             <th>Nama</th>
             <th>Kategori</th>
@@ -18,6 +19,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
             <th>Aksi</th>
         </tr>
         <?php foreach ($rows as $r): ?><tr>
+                <td><?php if (!empty($r['gambar'])): ?><img class="alat-thumbnail" src="<?= BASE ?>/<?= e($r['gambar']) ?>" alt="<?= e($r['nama_alat']) ?>"><?php else: ?><span class="muted">-</span><?php endif; ?></td>
                 <td><?= e($r['kode_alat']) ?></td>
                 <td><?= e($r['nama_alat']) ?></td>
                 <td><?= e($r['nama_kategori']) ?></td>

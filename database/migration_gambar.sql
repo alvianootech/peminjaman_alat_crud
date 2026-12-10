@@ -1,0 +1,5 @@
+ALTER TABLE alat
+  ADD COLUMN gambar VARCHAR(255) NULL AFTER deskripsi;
+
+ALTER TABLE kategori
+  ADD COLUMN gambar VARCHAR(255) NULL AFTER deskripsi;

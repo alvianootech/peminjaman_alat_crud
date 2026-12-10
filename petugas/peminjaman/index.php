@@ -48,6 +48,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
             <th>Peminjam</th>
             <th>Alat</th>
             <th>Jumlah</th>
+            <th>Keperluan</th>
             <th>Tanggal</th>
             <th>Status</th>
             <th>Proses</th>
@@ -57,6 +58,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
                 <td><?= e($r['peminjam']) ?></td>
                 <td><?= e($r['nama_alat']) ?></td>
                 <td><?= $r['jumlah'] ?></td>
+                <td><?= e($r['keperluan'] ?: '-') ?></td>
                 <td><?= e($r['tanggal_pinjam']) ?></td>
                 <td><?= e($r['status']) ?></td>
                 <td><?php if ($r['status'] === 'menunggu'): ?><form method="post"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= $r['id'] ?>"><input name="catatan" placeholder="Catatan (opsional)"><button name="action" value="dipinjam">Setujui</button><button class="btn-danger" name="action" value="ditolak">Tolak</button></form><?php endif; ?></td>

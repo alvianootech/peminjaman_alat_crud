@@ -10,12 +10,14 @@ require __DIR__ . '/../../includes/header.php'; ?>
     <table>
         <tr>
             <th>No</th>
+            <th>Gambar</th>
             <th>Nama Kategori</th>
             <th>Deskripsi</th>
             <th>Aksi</th>
         </tr>
         <?php foreach ($rows as $i => $r): ?><tr>
                 <td><?= $i + 1 ?></td>
+                <td><?php if (!empty($r['gambar'])): ?><img class="kategori-thumbnail" src="<?= BASE ?>/<?= e($r['gambar']) ?>" alt="<?= e($r['nama_kategori']) ?>"><?php else: ?><span class="muted">-</span><?php endif; ?></td>
                 <td><?= e($r['nama_kategori']) ?></td>
                 <td><?= e($r['deskripsi']) ?></td>
                 <td class="actions"><a class="btn" href="edit.php?id=<?= $r['id'] ?>">Edit</a>

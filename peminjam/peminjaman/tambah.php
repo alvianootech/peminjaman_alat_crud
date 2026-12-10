@@ -2,7 +2,8 @@
 require_once __DIR__ . '/../../config/database.php';
 require_role(['peminjam']);
 $error = '';
-$tools = $pdo->query("SELECT id,nama_alat,jumlah_tersedia FROM alat WHERE jumlah_tersedia>0 AND kondisi='baik' ORDER BY nama_alat")->fetchAll();
+$selectedAlat = (int)($_GET['id_alat'] ?? 0);
+$tools = $pdo->query("SELECT id,nama_alat,jumlah_tersedia,gambar,merk,lokasi FROM alat WHERE jumlah_tersedia>0 AND kondisi='baik' ORDER BY nama_alat")->fetchAll();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     try {
@@ -32,7 +33,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
 <div class="card"><?php if ($error): ?><div class="alert"><?= e($error) ?></div><?php endif; ?>
     <form method="post"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
         <label>Alat</label><select name="id_alat" required>
-            <option value="">Pilih alat</option><?php foreach ($tools as $t): ?><option value="<?= $t['id'] ?>"><?= e($t['nama_alat']) ?> (tersedia <?= $t['jumlah_tersedia'] ?>)</option><?php endforeach; ?>
+            <option value="">Pilih alat</option><?php foreach ($tools as $t): ?><option value="<?= $t['id'] ?>" <?= $selectedAlat === (int)$t['id'] ? 'selected' : '' ?>><?= e($t['nama_alat']) ?> (tersedia <?= $t['jumlah_tersedia'] ?>)</option><?php endforeach; ?>
         </select>
         <label>Jumlah</label><input type="number" min="1" name="jumlah" required>
         <label>Tanggal Pinjam</label><input type="date" name="tanggal_pinjam" min="<?= date('Y-m-d') ?>" required>

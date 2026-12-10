@@ -19,10 +19,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($edit) {
             $pdo->prepare("UPDATE kategori SET nama_kategori=?,deskripsi=?,gambar=? WHERE id=?")->execute([trim($_POST['nama_kategori']), $_POST['deskripsi'], $gambar, $id]);
             if ($gambarBaru && !empty($data['gambar'])) delete_kategori_image($data['gambar']);
+            $changes = [];
+            $namaBaru = trim($_POST['nama_kategori']);
+            if ($data['nama_kategori'] !== $namaBaru) {
+                $changes[] = 'nama kategori "' . $data['nama_kategori'] . '" menjadi "' . $namaBaru . '"';
+            }
+            if (($data['deskripsi'] ?? '') !== $_POST['deskripsi']) {
+                $changes[] = 'deskripsi diperbarui';
+            }
+            if ($gambarBaru) {
+                $changes[] = 'gambar diganti';
+            }
+            $activity = $changes
+                ? 'Mengubah kategori "' . $data['nama_kategori'] . '": ' . implode(', ', $changes)
+                : 'Menyimpan kategori "' . $namaBaru . '" tanpa perubahan';
         } else {
-            $pdo->prepare("INSERT INTO kategori(nama_kategori,deskripsi,gambar) VALUES(?,?,?)")->execute([trim($_POST['nama_kategori']), $_POST['deskripsi'], $gambar]);
+            $namaBaru = trim($_POST['nama_kategori']);
+            $pdo->prepare("INSERT INTO kategori(nama_kategori,deskripsi,gambar) VALUES(?,?,?)")->execute([$namaBaru, $_POST['deskripsi'], $gambar]);
+            $activity = 'Menambahkan kategori "' . $namaBaru . '"' . ($gambar ? ' beserta gambar' : '');
         }
-        log_activity($pdo, ($edit ? 'Mengubah kategori: ' . $_POST['nama_kategori'] : 'Menambah kategori: ' . $_POST['nama_kategori']));
+        log_activity($pdo, $activity);
         go('index.php');
     } catch (Throwable $e) {
         if ($gambarBaru) delete_kategori_image($gambarBaru);

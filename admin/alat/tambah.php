@@ -6,12 +6,13 @@ $edit = false;
 $error = '';
 $data = ['kode_alat' => '', 'nama_alat' => '', 'id_kategori' => '', 'merk' => '', 'kondisi' => 'baik', 'jumlah_total' => 0, 'jumlah_tersedia' => 0, 'lokasi' => '', 'deskripsi' => ''];
 $gambarBaru = '';
+$cats = $pdo->query("SELECT * FROM kategori ORDER BY nama_kategori")->fetchAll();
+$namaKategori = array_column($cats, 'nama_kategori', 'id');
 if ($edit) {
     $q = $pdo->prepare("SELECT * FROM alat WHERE id=?");
     $q->execute([$id]);
     $data = $q->fetch() ?: exit('Alat tidak ditemukan');
 }
-$cats = $pdo->query("SELECT * FROM kategori ORDER BY nama_kategori")->fetchAll();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     $data = array_merge($data, $_POST);
@@ -24,10 +25,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($edit) {
             $vals[] = $id;
             $pdo->prepare("UPDATE alat SET kode_alat=?,nama_alat=?,id_kategori=?,merk=?,kondisi=?,jumlah_total=?,jumlah_tersedia=?,lokasi=?,deskripsi=?,gambar=? WHERE id=?")->execute($vals);
+            $activity = 'Mengubah alat "' . $data['nama_alat'] . '"';
         } else {
             $pdo->prepare("INSERT INTO alat(kode_alat,nama_alat,id_kategori,merk,kondisi,jumlah_total,jumlah_tersedia,lokasi,deskripsi,gambar) VALUES(?,?,?,?,?,?,?,?,?,?)")->execute($vals);
+            $activity = 'Menambahkan alat "' . trim($_POST['nama_alat']) . '" (kode ' . trim($_POST['kode_alat']) . ') ke kategori "' . ($namaKategori[(int)$_POST['id_kategori']] ?? 'Tidak diketahui') . '"';
         }
-        log_activity($pdo, ($edit ? 'Mengubah' : 'Menambah') . ' data alat: ' . $_POST['nama_alat'] . ' (' . $_POST['kode_alat'] . ')');
+        log_activity($pdo, $activity);
         go('index.php');
     } catch (Throwable $e) {
         if ($gambarBaru) delete_alat_image($gambarBaru);

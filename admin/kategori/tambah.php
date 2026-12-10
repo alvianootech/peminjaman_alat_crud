@@ -18,10 +18,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($edit) {
             $gambar = $gambarBaru ?: ($data['gambar'] ?? '');
             $pdo->prepare("UPDATE kategori SET nama_kategori=?,deskripsi=?,gambar=? WHERE id=?")->execute([trim($_POST['nama_kategori']), $_POST['deskripsi'], $gambar, $id]);
+            $activity = 'Mengubah kategori "' . $data['nama_kategori'] . '" menjadi "' . trim($_POST['nama_kategori']) . '"' . ($gambarBaru ? ' dan mengganti gambar' : '');
         } else {
-            $pdo->prepare("INSERT INTO kategori(nama_kategori,deskripsi,gambar) VALUES(?,?,?)")->execute([trim($_POST['nama_kategori']), $_POST['deskripsi'], $gambarBaru]);
+            $namaBaru = trim($_POST['nama_kategori']);
+            $pdo->prepare("INSERT INTO kategori(nama_kategori,deskripsi,gambar) VALUES(?,?,?)")->execute([$namaBaru, $_POST['deskripsi'], $gambarBaru]);
+            $activity = 'Menambahkan kategori "' . $namaBaru . '"' . ($gambarBaru ? ' beserta gambar' : '');
         }
-        log_activity($pdo, ($edit ? 'Mengubah kategori: ' . $_POST['nama_kategori'] : 'Menambah kategori: ' . $_POST['nama_kategori']));
+        log_activity($pdo, $activity);
         go('index.php');
     } catch (Throwable $e) {
         if ($gambarBaru) delete_kategori_image($gambarBaru);

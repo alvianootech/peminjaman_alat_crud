@@ -32,12 +32,14 @@ try {
     if (!$cek) {
         $pdo->exec("ALTER TABLE pengembalian ADD COLUMN status ENUM('menunggu','diterima') NOT NULL DEFAULT 'menunggu'");
     }
-    $chk3 = $pdo->query("SHOW COLUMNS FROM alat LIKE 'gambar'")->fetch();
-    if (!$chk3) {
+
+    $cek = $pdo->query("SHOW COLUMNS FROM alat LIKE 'gambar'")->fetch();
+    if (!$cek) {
         $pdo->exec("ALTER TABLE alat ADD COLUMN gambar VARCHAR(255) NULL AFTER deskripsi");
     }
-    $chk4 = $pdo->query("SHOW COLUMNS FROM kategori LIKE 'gambar'")->fetch();
-    if (!$chk4) {
+
+    $cek = $pdo->query("SHOW COLUMNS FROM kategori LIKE 'gambar'")->fetch();
+    if (!$cek) {
         $pdo->exec("ALTER TABLE kategori ADD COLUMN gambar VARCHAR(255) NULL AFTER deskripsi");
     }
 } catch (PDOException $e) {
@@ -60,33 +62,37 @@ function upload_alat_image(array $file): string
         throw new RuntimeException('Ukuran gambar maksimal 2 MB.');
     }
 
-    $imageInfo = @getimagesize($file['tmp_name'] ?? '');
-    $allowed = [
+    // Pastikan tipe file benar (JPG/PNG/WEBP).
+    $info = @getimagesize($file['tmp_name'] ?? '');
+    $tipeValid = [
         'image/jpeg' => 'jpg',
-        'image/png' => 'png',
+        'image/png'  => 'png',
         'image/webp' => 'webp',
     ];
-    $mime = $imageInfo['mime'] ?? '';
-    if (!isset($allowed[$mime])) {
+    $mime = $info['mime'] ?? '';
+    if (!isset($tipeValid[$mime])) {
         throw new RuntimeException('Format gambar harus JPG, PNG, atau WEBP.');
     }
 
-    $directory = __DIR__ . '/../assets/uploads/alat';
-    if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
+    // Simpan file ke folder assets/uploads/alat.
+    $folder = __DIR__ . '/../assets/uploads/alat';
+    if (!is_dir($folder) && !mkdir($folder, 0775, true) && !is_dir($folder)) {
         throw new RuntimeException('Folder upload tidak dapat dibuat.');
     }
-    $filename = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
-    if (!move_uploaded_file($file['tmp_name'], $directory . '/' . $filename)) {
+
+    $namaFile = bin2hex(random_bytes(16)) . '.' . $tipeValid[$mime];
+    if (!move_uploaded_file($file['tmp_name'], $folder . '/' . $namaFile)) {
         throw new RuntimeException('Gambar gagal disimpan.');
     }
-    return 'assets/uploads/alat/' . $filename;
+    return 'assets/uploads/alat/' . $namaFile;
 }
 
+// Hapus file gambar alat lama.
 function delete_alat_image(?string $image): void
 {
     if (!$image) return;
-    $basename = basename(str_replace('\\', '/', $image));
-    $path = __DIR__ . '/../assets/uploads/alat/' . $basename;
+    $nama = basename(str_replace('\\', '/', $image));
+    $path = __DIR__ . '/../assets/uploads/alat/' . $nama;
     if (is_file($path)) {
         unlink($path);
     }
@@ -105,38 +111,41 @@ function upload_kategori_image(array $file): string
         throw new RuntimeException('Ukuran gambar kategori maksimal 2 MB.');
     }
 
-    $imageInfo = @getimagesize($file['tmp_name'] ?? '');
-    $allowed = [
+    $info = @getimagesize($file['tmp_name'] ?? '');
+    $tipeValid = [
         'image/jpeg' => 'jpg',
-        'image/png' => 'png',
+        'image/png'  => 'png',
         'image/webp' => 'webp',
     ];
-    $mime = $imageInfo['mime'] ?? '';
-    if (!isset($allowed[$mime])) {
+    $mime = $info['mime'] ?? '';
+    if (!isset($tipeValid[$mime])) {
         throw new RuntimeException('Format gambar kategori harus JPG, PNG, atau WEBP.');
     }
 
-    $directory = __DIR__ . '/../assets/uploads/kategori';
-    if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
+    $folder = __DIR__ . '/../assets/uploads/kategori';
+    if (!is_dir($folder) && !mkdir($folder, 0775, true) && !is_dir($folder)) {
         throw new RuntimeException('Folder upload kategori tidak dapat dibuat.');
     }
-    $filename = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
-    if (!move_uploaded_file($file['tmp_name'], $directory . '/' . $filename)) {
+
+    $namaFile = bin2hex(random_bytes(16)) . '.' . $tipeValid[$mime];
+    if (!move_uploaded_file($file['tmp_name'], $folder . '/' . $namaFile)) {
         throw new RuntimeException('Gambar kategori gagal disimpan.');
     }
-    return 'assets/uploads/kategori/' . $filename;
+    return 'assets/uploads/kategori/' . $namaFile;
 }
 
+// Hapus file gambar kategori lama.
 function delete_kategori_image(?string $image): void
 {
     if (!$image) return;
-    $basename = basename(str_replace('\\', '/', $image));
-    $path = __DIR__ . '/../assets/uploads/kategori/' . $basename;
+    $nama = basename(str_replace('\\', '/', $image));
+    $path = __DIR__ . '/../assets/uploads/kategori/' . $nama;
     if (is_file($path)) {
         unlink($path);
     }
 }
 
+// Sanitasi output HTML agar tidak ada XSS (script berbahaya).
 function e($value): string
 {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');

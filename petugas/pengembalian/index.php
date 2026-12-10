@@ -38,6 +38,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
             <th>Kode Pinjam</th>
             <th>Peminjam</th>
             <th>Tanggal</th>
+            <th>Catatan</th>
             <th>Status</th>
             <th>Aksi</th>
         </tr><?php foreach ($rows as $r): ?><tr>
@@ -45,6 +46,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
                 <td><?= e($r['kode_peminjaman']) ?></td>
                 <td><?= e($r['peminjam']) ?></td>
                 <td><?= e($r['tanggal_pengembalian']) ?></td>
+                <td><?= e($r['catatan']) ?></td>
                 <td><?= e($r['status']) ?></td>
                 <td><?php if ($r['status'] === 'menunggu'): ?><form method="post"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= $r['id'] ?>"><button>Terima Pengembalian</button></form><?php endif; ?></td>
             </tr><?php endforeach; ?>
